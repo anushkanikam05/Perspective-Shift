@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Perspective Shift — A Mystery</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Google Fonts: cinematic pairing -->
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Pro:ital,wght@0,300;0,400;1,300;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════
+       INTRO / LOADING SCREEN
+  ═══════════════════════════════════════════════ -->
+  <div id="intro-screen" class="screen active">
+    <div class="intro-noise"></div>
+    <div class="intro-content">
+      <div class="intro-eye">
+        <div class="eye-outer">
+          <div class="eye-inner">
+            <div class="pupil"></div>
+          </div>
+        </div>
+      </div>
+      <h1 class="intro-title">PERSPECTIVE<br><span>SHIFT</span></h1>
+      <p class="intro-tagline">The truth has many faces. Find them all.</p>
+      <div class="intro-bar"><div class="intro-bar-fill"></div></div>
+      <button id="btn-start" class="btn-primary hidden">BEGIN THE MYSTERY</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       MAIN GAME SCREEN
+  ═══════════════════════════════════════════════ -->
+  <div id="game-screen" class="screen">
+
+    <!-- TOP BAR -->
+    <header id="top-bar">
+      <div class="scene-info">
+        <span class="scene-label">SCENE</span>
+        <span id="scene-title" class="scene-name">The Night of October 12th</span>
+      </div>
+      <div class="progress-wrap">
+        <span class="progress-label">POVs explored</span>
+        <div class="progress-dots" id="progress-dots"></div>
+      </div>
+      <button id="btn-journal" class="journal-toggle" title="Open Clue Journal">
+        <span class="journal-icon">📓</span>
+        <span class="badge hidden" id="journal-badge">0</span>
+      </button>
+    </header>
+
+    <!-- MAIN STAGE -->
+    <main id="stage">
+
+      <!-- CHARACTER SELECTOR (bottom tabs) -->
+      <div id="char-selector">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- STORY PANEL -->
+      <div id="story-panel">
+        <div id="char-badge">
+          <div id="char-avatar"></div>
+          <div id="char-name-wrap">
+            <span id="char-role"></span>
+            <span id="char-name"></span>
+          </div>
+        </div>
+
+        <div id="narrative-wrap">
+          <p id="narrative-text" class="narrative"></p>
+        </div>
+
+        <!-- Dialogue box -->
+        <div id="dialogue-wrap" class="hidden">
+          <div id="dialogue-portrait-wrap">
+            <div id="dialogue-portrait"></div>
+          </div>
+          <div id="dialogue-bubble">
+            <span id="dialogue-speaker"></span>
+            <p id="dialogue-text"></p>
+          </div>
+        </div>
+
+        <!-- Locked hint -->
+        <div id="locked-hint" class="hidden">
+          <span class="lock-icon">🔒</span>
+          <span id="locked-text"></span>
+        </div>
+
+        <!-- Controls -->
+        <div id="story-controls">
+          <button id="btn-prev" class="ctrl-btn" disabled>◀ PREV</button>
+          <button id="btn-next" class="ctrl-btn">NEXT ▶</button>
+          <button id="btn-replay" class="ctrl-btn ghost">↺ REPLAY</button>
+        </div>
+      </div>
+
+      <!-- BACKGROUND OVERLAY (character colour tint) -->
+      <div id="bg-tint"></div>
+      <!-- Grain overlay -->
+      <div class="grain"></div>
+    </main>
+
+    <!-- REVEAL TRUTH BUTTON -->
+    <div id="reveal-wrap" class="hidden">
+      <button id="btn-reveal" class="btn-reveal">
+        <span class="reveal-glow"></span>
+        ⚡ REVEAL THE TRUTH
+      </button>
+    </div>
+
+  </div><!-- /game-screen -->
+
+  <!-- ═══════════════════════════════════════════════
+       JOURNAL PANEL (side drawer)
+  ═══════════════════════════════════════════════ -->
+  <aside id="journal-panel" class="closed">
+    <div class="journal-header">
+      <h2>🕵️ Clue Journal</h2>
+      <button id="btn-close-journal">✕</button>
+    </div>
+    <div id="journal-entries">
+      <p class="journal-empty">No clues discovered yet.<br>Explore perspectives to fill this journal.</p>
+    </div>
+  </aside>
+  <div id="journal-overlay" class="hidden"></div>
+
+  <!-- ═══════════════════════════════════════════════
+       TRUTH REVEAL MODAL
+  ═══════════════════════════════════════════════ -->
+  <div id="truth-modal" class="modal hidden">
+    <div class="modal-inner">
+      <div class="modal-glitch" id="modal-glitch-text"></div>
+      <h2 class="truth-title">THE TRUTH</h2>
+      <div id="truth-content"></div>
+      <button id="btn-restart" class="btn-primary mt">↺ PLAY AGAIN</button>
+    </div>
+  </div>
+  <div id="modal-overlay" class="hidden"></div>
+
+  <!-- ═══════════════════════════════════════════════
+       AUDIO ENGINE
+       ─────────────────────────────────────────────
+       HOW TO ADD REAL AUDIO:
+       1. Place your background music at:
+            assets/audio/bgmusic.mp3
+       2. Place transition sound at:
+            assets/audio/transition.mp3
+       3. Place clue-found sound at:
+            assets/audio/clue.mp3
+       4. Place reveal sound at:
+            assets/audio/reveal.mp3
+       The AudioEngine below will auto-load them.
+       Files are referenced in script.js → AudioEngine.
+  ═══════════════════════════════════════════════ -->
+
+  <script src="script.js"></script>
+</body>
+</html>
